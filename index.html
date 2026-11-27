@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ЗАМЕНИТЕ: название страницы в поиске и во вкладке браузера -->
+  <title>Алексей Иванов — веб-разработчик</title>
+  <!-- ЗАМЕНИТЕ: описание видно в результатах поиска (до ~160 символов) -->
+  <meta name="description" content="Создаю быстрые и современные сайты для бизнеса и личных проектов: лендинги, корпоративные сайты, доработка и поддержка.">
+
+  <!-- Open Graph: так сайт выглядит при отправке ссылки в мессенджеры и соцсети -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Алексей Иванов — веб-разработчик">
+  <meta property="og:description" content="Создаю быстрые и современные сайты для бизнеса и личных проектов.">
+  <!-- ЗАМЕНИТЕ: адрес вашего сайта после публикации -->
+  <meta property="og:url" content="https://example.com/">
+
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Этот скрипт выполняется ДО отрисовки страницы: применяет сохранённую тему,
+    // чтобы страница не «мигала» при загрузке, и включает анимации появления.
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("theme");
+        var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", saved || system);
+      } catch (e) { /* localStorage может быть недоступен — это не критично */ }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Ссылка для клавиатуры: появляется при нажатии Tab -->
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ============================================================
+       ШАПКА: логотип, меню, переключатель темы
+       ============================================================ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="На главную">АИ<span class="logo__dot">.</span></a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#about">Обо мне</a>
+        <a class="nav__link" href="#services">Услуги</a>
+        <a class="nav__link" href="#works">Работы</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================
+         ПЕРВЫЙ ЭКРАН: имя, описание, кнопки и аватар
+         ============================================================ -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <div class="badge">
+            <span class="badge__dot" aria-hidden="true"></span>
+            Открыт к новым проектам
+          </div>
+
+          <!-- ЗАМЕНИТЕ имя и короткое описание на свои -->
+          <h1 class="hero__title">Алексей <span class="accent">Иванов</span></h1>
+          <p class="hero__subtitle">
+            Веб-разработчик и дизайнер. Создаю быстрые и современные сайты,
+            которые помогают бизнесу расти, а людям — находить вас в интернете.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contacts">Связаться со мной</a>
+            <a class="btn btn--ghost" href="#works">Смотреть работы</a>
+          </div>
+
+          <p class="hero__note">Обычно отвечаю в течение рабочего дня</p>
+        </div>
+
+        <div class="hero__media reveal" style="--delay: .12s">
+          <div class="avatar-wrap">
+            <!-- ЗАМЕНИТЕ картинку на свою фотографию (например, photo.jpg) -->
+            <img class="avatar" src="assets/avatar.svg" width="420" height="420"
+                 alt="Алексей Иванов, веб-разработчик">
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat">
+            <strong>5+</strong>
+            <span>лет в веб-разработке</span>
+          </div>
+          <div class="stat">
+            <strong>40+</strong>
+            <span>завершённых проектов</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>адаптивность под устройства</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ОБО МНЕ
+         ============================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Обо мне</span>
+          <h2>Коротко о том, чем я занимаюсь</h2>
+        </div>
+
+        <div class="about reveal">
+          <div class="about__text">
+            <p>
+              Меня зовут Алексей, и уже больше пяти лет я помогаю бизнесу и экспертам
+              выглядеть в интернете лучше конкурентов. Мне нравится, когда сайт —
+              не просто красивая картинка, а рабочий инструмент: он приводит клиентов,
+              продаёт услуги и рассказывает о компании так, чтобы ей доверяли.
+            </p>
+            <p>
+              Работаю без посредников: общаемся напрямую. Я сам продумываю структуру,
+              рисую дизайн и собираю сайт. А после запуска остаюсь на связи — помочь
+              с правками, обновлениями и мелкими доработками.
+            </p>
+
+            <ul class="skills" aria-label="Навыки">
+              <li>HTML и CSS</li>
+              <li>JavaScript</li>
+              <li>Адаптивная вёрстка</li>
+              <li>Figma</li>
+              <li>SEO-основы</li>
+              <li>WordPress</li>
+            </ul>
+          </div>
+
+          <aside class="about__card">
+            <h3>Что вы получаете</h3>
+            <ul class="checklist">
+              <li>Сайт, который быстро открывается на телефоне и компьютере</li>
+              <li>Понятную структуру: сразу видно, что вы предлагаете</li>
+              <li>Подключённые формы связи и аналитику посещений</li>
+              <li>Простую инструкцию по управлению сайтом</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         УСЛУГИ
+         ============================================================ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Услуги</span>
+          <h2>Чем я могу помочь</h2>
+          <p class="section__lead">Всё делается под задачу — без лишних блоков и навязанных функций.</p>
+        </div>
+
+        <div class="services reveal">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🌐</span>
+            <h3>Сайт под ключ</h3>
+            <p>
+              Продумаю структуру, нарисую дизайн и соберу сайт целиком — от первого
+              экрана до формы заявки. Вам останется только принять работу.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🎨</span>
+            <h3>Дизайн и вёрстка</h3>
+            <p>
+              Соберу страницу по вашему макету или нарисую новый: аккуратная типографика,
+              адаптивность и внимание к деталям на каждом экране.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🛠️</span>
+            <h3>Поддержка и доработка</h3>
+            <p>
+              Уже есть сайт, но он устарел или что-то сломалось? Обновлю дизайн,
+              ускорю загрузку, добавлю новые блоки и разделы.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         РАБОТЫ / ПОРТФОЛИО
+         ЗАМЕНИТЕ примеры на свои проекты (или уберите раздел)
+         ============================================================ -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Работы</span>
+          <h2>Несколько проектов</h2>
+          <p class="section__lead">Примеры карточек — вставьте сюда реальные проекты, когда они появятся.</p>
+        </div>
+
+        <div class="works reveal">
+          <article class="work">
+            <div class="work__thumb work__thumb--coffee" aria-hidden="true">☕</div>
+            <div class="work__body">
+              <h3>Кофейня «Зерно»</h3>
+              <p>Одностраничный сайт городской кофейни: меню, фотогалерея и бронирование столиков.</p>
+              <ul class="work__tags">
+                <li class="tag">Лендинг</li>
+                <li class="tag">Адаптив</li>
+                <li class="tag">SEO</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work__thumb work__thumb--furniture" aria-hidden="true">🛋️</div>
+            <div class="work__body">
+              <h3>«Дом Мебели»</h3>
+              <p>Каталог мебели с фильтрами и корзиной — 120+ товаров, которые удобно смотреть с телефона.</p>
+              <ul class="work__tags">
+                <li class="tag">Каталог</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work__thumb work__thumb--build" aria-hidden="true">🏗️</div>
+            <div class="work__body">
+              <h3>Строительная компания «СтройПро»</h3>
+              <p>Корпоративный сайт: услуги, объекты, отзывы клиентов и вакансии для сотрудников.</p>
+              <ul class="work__tags">
+                <li class="tag">Многостраничный</li>
+                <li class="tag">CMS</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         КОНТАКТЫ
+         ЗАМЕНИТЕ почту, телефон и ссылки на свои
+         ============================================================ -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Контакты</span>
+          <h2>Давайте обсудим ваш проект</h2>
+          <p class="section__lead">Выберите удобный способ связи — отвечу и предложу решение.</p>
+        </div>
+
+        <div class="contacts reveal">
+          <a class="contact" href="mailto:hello@example.com">
+            <span class="contact__icon" aria-hidden="true">✉️</span>
+            <span class="contact__body">
+              <span class="contact__label">Email</span>
+              <span class="contact__value">hello@example.com</span>
+            </span>
+            <span class="contact__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact" href="https://t.me/alexey_ivanov" target="_blank" rel="noopener">
+            <span class="contact__icon" aria-hidden="true">✈️</span>
+            <span class="contact__body">
+              <span class="contact__label">Telegram</span>
+              <span class="contact__value">@alexey_ivanov</span>
+            </span>
+            <span class="contact__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact" href="tel:+79000000000">
+            <span class="contact__icon" aria-hidden="true">📱</span>
+            <span class="contact__body">
+              <span class="contact__label">Телефон</span>
+              <span class="contact__value">+7 900 000-00-00</span>
+            </span>
+            <span class="contact__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact" href="https://github.com/" target="_blank" rel="noopener">
+            <span class="contact__icon" aria-hidden="true">🐙</span>
+            <span class="contact__body">
+              <span class="contact__label">GitHub</span>
+              <span class="contact__value">github.com/alexey-ivanov</span>
+            </span>
+            <span class="contact__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       ПОДВАЛ
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© <span id="year">2026</span> Алексей Иванов. Сайт-визитка.</p>
+      <a class="footer__top" href="#top">Наверх ↑</a>
+    </div>
+    <div class="container">
+      <p class="footer__note">
+        Это демонстрационный шаблон: замените имя, тексты и контакты на свои.
+        Как это сделать — в файле README.md.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
